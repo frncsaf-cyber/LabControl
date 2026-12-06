@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LabControl</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Pantalla de acceso -->
+  <section id="auth-view" class="auth hidden">
+    <div class="card auth-card">
+      <h1>LabControl</h1>
+      <p class="muted">Inventario y préstamo de equipos de laboratorio</p>
+      <div class="tabs">
+        <button class="tab active" data-auth="login">Iniciar sesión</button>
+        <button class="tab" data-auth="register">Registrarme</button>
+      </div>
+      <form id="login-form">
+        <label>Correo <input type="email" name="email" required /></label>
+        <label>Contraseña <input type="password" name="password" required /></label>
+        <button class="btn primary" type="submit">Entrar</button>
+      </form>
+      <form id="register-form" class="hidden">
+        <label>Nombre <input type="text" name="name" required /></label>
+        <label>Correo <input type="email" name="email" required /></label>
+        <label>Contraseña (mín. 6) <input type="password" name="password" minlength="6" required /></label>
+        <button class="btn primary" type="submit">Crear cuenta de alumno</button>
+      </form>
+      <p id="auth-msg" class="msg"></p>
+      <details class="demo">
+        <summary>Usuarios de prueba</summary>
+        <small>admin@labcontrol.test / admin123<br />docente@labcontrol.test / docente123<br />
+        encargado@labcontrol.test / encargado123<br />alumno@labcontrol.test / alumno123</small>
+      </details>
+    </div>
+  </section>
+
+  <!-- Aplicación -->
+  <div id="app-view" class="hidden">
+    <header class="topbar">
+      <strong>LabControl</strong>
+      <nav id="nav"></nav>
+      <span class="who"><span id="who"></span> <button id="logout" class="btn small">Salir</button></span>
+    </header>
+    <main id="main"></main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

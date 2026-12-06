@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// Roles posibles: ALUMNO, DOCENTE, ENCARGADO, ADMIN
+model User {
+  id           Int        @id @default(autoincrement())
+  name         String
+  email        String     @unique
+  passwordHash String
+  role         String
+  active       Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  loans        Loan[]     @relation("LoanRequester")
+  authorized   Loan[]     @relation("LoanAuthorizer")
+  movements    Movement[]
+}
+
+model Equipment {
+  id          Int        @id @default(autoincrement())
+  name        String
+  category    String
+  code        String     @unique
+  description String?
+  // Estados: DISPONIBLE, PRESTADO, DANADO, BAJA
+  status      String     @default("DISPONIBLE")
+  createdAt   DateTime   @default(now())
+  loans       Loan[]
+  movements   Movement[]
+}
+
+model Loan {
+  id            Int        @id @default(autoincrement())
+  equipmentId   Int
+  equipment     Equipment  @relation(fields: [equipmentId], references: [id])
+  requesterId   Int
+  requester     User       @relation("LoanRequester", fields: [requesterId], references: [id])
+  authorizerId  Int?
+  authorizer    User?      @relation("LoanAuthorizer", fields: [authorizerId], references: [id])
+  reason        String
+  // Estados: PENDIENTE, AUTORIZADO, RECHAZADO, ENTREGADO, DEVUELTO, CANCELADO
+  status        String     @default("PENDIENTE")
+  dueDate       DateTime
+  requestedAt   DateTime   @default(now())
+  authorizedAt  DateTime?
+  deliveredAt   DateTime?
+  returnedAt    DateTime?
+  returnDamaged Boolean    @default(false)
+  returnNotes   String?
+  movements     Movement[]
+}
+
+model Movement {
+  id          Int        @id @default(autoincrement())
+  action      String
+  detail      String?
+  createdAt   DateTime   @default(now())
+  userId      Int
+  user        User       @relation(fields: [userId], references: [id])
+  equipmentId Int?
+  equipment   Equipment? @relation(fields: [equipmentId], references: [id])
+  loanId      Int?
+  loan        Loan?      @relation(fields: [loanId], references: [id])
+}
