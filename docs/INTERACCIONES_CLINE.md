@@ -4,14 +4,14 @@
 > Proyecto: **LabControl** (inventario y préstamo de equipos de laboratorio).
 
 ## Integrantes
-- Nombre: (completar)
-- Nombre (si aplica): (completar)
+- Nombre: Alcantara Francisco Ricardo
+- Nombre (si aplica): Vicenteño Aguilar Emiliano
 
 ## Herramientas usadas
 - IDE: Visual Studio Code
 - Agente IA: Cline
 - Modelo/API: (completar, ej. Gemini)
-- Fecha: (completar)
+- Fecha: 09/12/26
 
 ---
 
