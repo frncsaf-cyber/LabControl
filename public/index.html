@@ -9,30 +9,64 @@
 <body>
   <!-- Pantalla de acceso -->
   <section id="auth-view" class="auth hidden">
-    <div class="card auth-card">
-      <h1>LabControl</h1>
-      <p class="muted">Inventario y préstamo de equipos de laboratorio</p>
-      <div class="tabs">
-        <button class="tab active" data-auth="login">Iniciar sesión</button>
-        <button class="tab" data-auth="register">Registrarme</button>
+    <div class="auth-shell">
+      <div class="auth-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" width="28" height="28" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v6a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 13.5v-6Z" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M8 19h8M10 16v3m4-3v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M8 9h3m-3 2.5h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="brand-kicker">Plataforma institucional</p>
+        <h1>LabControl</h1>
+        <p class="brand-text">Gestiona inventario, préstamos y devoluciones de equipos de laboratorio en un solo lugar.</p>
+        <ul class="brand-points">
+          <li><span class="dot"></span>Disponibilidad en tiempo real</li>
+          <li><span class="dot"></span>Trazabilidad de movimientos</li>
+          <li><span class="dot"></span>Control por roles</li>
+        </ul>
+        <div class="brand-foot">Laboratorios universitarios · UBAM</div>
       </div>
-      <form id="login-form">
-        <label>Correo <input type="email" name="email" required /></label>
-        <label>Contraseña <input type="password" name="password" required /></label>
-        <button class="btn primary" type="submit">Entrar</button>
-      </form>
-      <form id="register-form" class="hidden">
-        <label>Nombre <input type="text" name="name" required /></label>
-        <label>Correo <input type="email" name="email" required /></label>
-        <label>Contraseña (mín. 6) <input type="password" name="password" minlength="6" required /></label>
-        <button class="btn primary" type="submit">Crear cuenta de alumno</button>
-      </form>
-      <p id="auth-msg" class="msg"></p>
-      <details class="demo">
-        <summary>Usuarios de prueba</summary>
-        <small>admin@labcontrol.test / admin123<br />docente@labcontrol.test / docente123<br />
-        encargado@labcontrol.test / encargado123<br />alumno@labcontrol.test / alumno123</small>
-      </details>
+
+      <div class="card auth-card">
+        <div class="auth-card-head">
+          <p class="eyebrow">Bienvenido</p>
+          <h2>Accede a tu cuenta</h2>
+          <p class="muted">Ingresa para administrar solicitudes y equipos.</p>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-auth="login">Iniciar sesión</button>
+          <button class="tab" data-auth="register">Registrarme</button>
+        </div>
+        <form id="login-form">
+          <label>Correo electrónico
+            <input type="email" name="email" placeholder="nombre@correo.com" required />
+          </label>
+          <label>Contraseña
+            <input type="password" name="password" placeholder="Tu contraseña" required />
+          </label>
+          <button class="btn primary btn-block" type="submit">Entrar</button>
+        </form>
+        <form id="register-form" class="hidden">
+          <label>Nombre completo
+            <input type="text" name="name" placeholder="Tu nombre" required />
+          </label>
+          <label>Correo electrónico
+            <input type="email" name="email" placeholder="nombre@correo.com" required />
+          </label>
+          <label>Contraseña (mín. 6)
+            <input type="password" name="password" minlength="6" placeholder="Crea una contraseña" required />
+          </label>
+          <button class="btn primary btn-block" type="submit">Crear cuenta de alumno</button>
+        </form>
+        <p id="auth-msg" class="msg"></p>
+        <details class="demo">
+          <summary>Usuarios de prueba</summary>
+          <small>admin@labcontrol.test / admin123<br />docente@labcontrol.test / docente123<br />
+          encargado@labcontrol.test / encargado123<br />alumno@labcontrol.test / alumno123</small>
+        </details>
+      </div>
     </div>
   </section>
 
