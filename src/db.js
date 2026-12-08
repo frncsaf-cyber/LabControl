@@ -66,7 +66,7 @@ const SCHEMA = [
 async function init() {
   if (pool) return pool;
   if (!/^[A-Za-z0-9_]+$/.test(config.database)) throw new Error('DB_NAME solo puede tener letras, números y _');
-  const boot = await mysql.createConnection({ host: config.host, port: config.port, user: config.user, password: config.password });
+  const boot = await mysql.createConnection({ host: config.host, port: config.port, user: config.user, password: config.password, allowPublicKeyRetrieval: true });
   await boot.query(`CREATE DATABASE IF NOT EXISTS \`${config.database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
   await boot.end();
 
@@ -76,6 +76,7 @@ async function init() {
     connectionLimit: 10,
     dateStrings: true, // fechas como texto "YYYY-MM-DD HH:MM:SS", sin problemas de zona horaria
     timezone: 'Z',
+    allowPublicKeyRetrieval: true,
   });
   // Todas las conexiones trabajan en UTC para que NOW() y CURDATE() sean consistentes
   pool.pool.on('connection', (conn) => conn.query("SET time_zone = '+00:00'"));

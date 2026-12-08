@@ -127,4 +127,13 @@ docs/            Esquema Prisma de referencia
 
 - Migrar la capa de datos a **Prisma** (el esquema de referencia está en `docs/prisma-schema-referencia.prisma`, adaptado a MySQL y sin probar).
 - Notificaciones por correo de préstamos vencidos.
-- Docker y despliegue.
+## Despliegue con Docker
+
+Si prefieres ejecutar LabControl utilizando contenedores Docker (con Docker Compose), puedes levantar toda la aplicación junto con la base de datos MySQL ejecutando:
+
+```bash
+docker compose up --build
+```
+
+Esto levantará el servidor de base de datos MySQL y la aplicación web expuesta en el puerto `3000` (`http://localhost:3000`).
+

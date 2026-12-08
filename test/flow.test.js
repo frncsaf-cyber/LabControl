@@ -47,7 +47,7 @@ after(async () => {
   server.close();
   await db.close();
   // Borra la base de datos temporal
-  const c = await mysql.createConnection({ host: db.config.host, port: db.config.port, user: db.config.user, password: db.config.password });
+  const c = await mysql.createConnection({ host: db.config.host, port: db.config.port, user: db.config.user, password: db.config.password, allowPublicKeyRetrieval: true });
   await c.query(`DROP DATABASE IF EXISTS \`${TEST_DB}\``);
   await c.end();
 });

@@ -153,20 +153,27 @@ router.post('/loans', requireAuth, requireRole('ALUMNO', 'DOCENTE'), wrap(async 
   if (days < 0) return res.status(400).json({ error: 'La fecha de devolución no puede estar en el pasado' });
   if (days > MAX_LOAN_DAYS) return res.status(400).json({ error: `El plazo máximo de préstamo es de ${MAX_LOAN_DAYS} días` });
 
-  const eq = await one('SELECT * FROM equipment WHERE id = ?', [equipmentId]);
-  if (!eq) return res.status(404).json({ error: 'Equipo no encontrado' });
-  if (eq.status !== 'DISPONIBLE') return res.status(409).json({ error: `El equipo no está disponible (estado: ${eq.status})` });
+  const loanId = await transaction(async (conn) => {
+    // Bloquea el equipo con FOR UPDATE para validar su disponibilidad atómicamente frente a concurrencia
+    const eq = await one('SELECT * FROM equipment WHERE id = ? FOR UPDATE', [equipmentId], conn);
+    if (!eq) throw httpError(404, 'Equipo no encontrado');
+    if (eq.status !== 'DISPONIBLE') throw httpError(409, `El equipo no está disponible (estado: ${eq.status})`);
 
-  const marks = ACTIVE.map(() => '?').join(',');
-  const active = (await one(`SELECT COUNT(*) AS n FROM loans WHERE requester_id = ? AND status IN (${marks})`, [req.user.id, ...ACTIVE])).n;
-  if (active >= MAX_ACTIVE_LOANS) return res.status(409).json({ error: `Ya tienes ${MAX_ACTIVE_LOANS} préstamos activos` });
-  const dup = await one(`SELECT id FROM loans WHERE requester_id = ? AND equipment_id = ? AND status IN (${marks})`, [req.user.id, eq.id, ...ACTIVE]);
-  if (dup) return res.status(409).json({ error: 'Ya tienes una solicitud activa para este equipo' });
+    const marks = ACTIVE.map(() => '?').join(',');
+    const active = (await one(`SELECT COUNT(*) AS n FROM loans WHERE requester_id = ? AND status IN (${marks}) FOR UPDATE`, [req.user.id, ...ACTIVE], conn)).n;
+    if (active >= MAX_ACTIVE_LOANS) throw httpError(409, `Ya tienes ${MAX_ACTIVE_LOANS} préstamos activos`);
+    
+    const dup = await one(`SELECT id FROM loans WHERE requester_id = ? AND equipment_id = ? AND status IN (${marks})`, [req.user.id, eq.id, ...ACTIVE], conn);
+    if (dup) throw httpError(409, 'Ya tienes una solicitud activa para este equipo');
 
-  const info = await query('INSERT INTO loans (equipment_id, requester_id, reason, due_date) VALUES (?,?,?,?)',
-    [eq.id, req.user.id, reason, dueDate]);
-  await logMovement({ action: 'PRESTAMO_SOLICITADO', detail: reason, userId: req.user.id, equipmentId: eq.id, loanId: info.insertId });
-  res.status(201).json(await one(LOAN_SELECT + ' WHERE l.id = ?', [info.insertId]));
+    const info = await query('INSERT INTO loans (equipment_id, requester_id, reason, due_date) VALUES (?,?,?,?)',
+      [eq.id, req.user.id, reason, dueDate], conn);
+    
+    await logMovement({ action: 'PRESTAMO_SOLICITADO', detail: reason, userId: req.user.id, equipmentId: eq.id, loanId: info.insertId }, conn);
+    return info.insertId;
+  });
+
+  res.status(201).json(await one(LOAN_SELECT + ' WHERE l.id = ?', [loanId]));
 }));
 
 const getLoan = (id) => one('SELECT * FROM loans WHERE id = ?', [id]);
